@@ -20,6 +20,7 @@
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
+    "mysql2": "^3.26.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

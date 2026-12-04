@@ -945,22 +945,6 @@ const AutoCareOwner = (function () {
       };
     }
 
-    const continueButton = document.getElementById('continue-razorpay-payment');
-    if (continueButton) {
-      continueButton.onclick = function () {
-        if (!/^\d+$/.test(String(activePaymentInvoiceId))) {
-          if (status) {
-            status.className = 'small mt-2 text-danger';
-            status.textContent = 'This invoice is not linked to a server invoice ID.';
-          }
-          return;
-        }
-        const checkoutUrl = new URL('../../backend/payment/checkout.php', window.location.href);
-        checkoutUrl.searchParams.set('invoice_id', String(activePaymentInvoiceId));
-        window.location.href = checkoutUrl.href;
-      };
-    }
-
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
   }
 
