@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders Queue & Broadcast – AutoCare Admin</title>
+  
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+  <!-- Design System & Dashboard CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="sidebar-brand-icon" style="background: linear-gradient(135deg, #2E7D32, #1565C0);">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">AutoCare</span>
+          <span class="sidebar-role-badge role-admin-badge">Super Admin</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <span class="sidebar-heading">Platform Overview</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="users.html" class="sidebar-link">
+          <i class="fa-solid fa-users"></i>
+          <span>User Management</span>
+        </a>
+        <a href="vehicle-owners.html" class="sidebar-link">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>Vehicle Owners</span>
+        </a>
+        <a href="garage-staff.html" class="sidebar-link">
+          <i class="fa-solid fa-user-gear"></i>
+          <span>Garage Staff</span>
+        </a>
+        <a href="garages.html" class="sidebar-link">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Garages Directory</span>
+          <span class="menu-badge bg-success">85</span>
+        </a>
+        <a href="vehicles.html" class="sidebar-link">
+          <i class="fa-solid fa-car"></i>
+          <span>Vehicle Registry</span>
+        </a>
+
+        <span class="sidebar-heading mt-3">Transactions & Operations</span>
+        <a href="bookings.html" class="sidebar-link">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Master Bookings</span>
+        </a>
+        <a href="service-history.html" class="sidebar-link">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Service Archive</span>
+        </a>
+        <a href="invoices.html" class="sidebar-link">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Invoice Ledger</span>
+        </a>
+        <a href="reminders.html" class="sidebar-link active">
+          <i class="fa-solid fa-bell"></i>
+          <span>Reminders Engine</span>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Reports & Analytics</span>
+        </a>
+
+        <span class="sidebar-heading mt-3">Administration</span>
+        <a href="settings.html" class="sidebar-link">
+          <i class="fa-solid fa-sliders"></i>
+          <span>System Settings</span>
+        </a>
+        <a href="../login.html" class="sidebar-link text-danger-emphasis">
+          <i class="fa-solid fa-arrow-right-from-bracket text-danger"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar-sm" style="background:#2E7D32;">AD</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Super Admin</div>
+          <div class="sidebar-user-role">Platform Executive</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="topbar-page-title">Automated Reminders Queue</h1>
+        </div>
+
+        <div class="topbar-right ms-auto">
+          <div class="dropdown">
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none" data-bs-toggle="dropdown">
+              <div class="user-avatar-sm" style="background:#2E7D32;">AD</div>
+              <div class="d-none d-md-block text-start">
+                <div class="fw-semibold small text-dark lh-1">Super Admin</div>
+                <small class="text-muted" style="font-size: 0.72rem;">Platform Root</small>
+              </div>
+              <i class="fa-solid fa-chevron-down text-muted small ms-1"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-sliders me-2 text-primary"></i>System Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="../login.html"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- App Content Area -->
+      <main class="app-content">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div>
+            <h3 class="fw-bold text-dark mb-1">Platform Reminders Engine</h3>
+            <p class="text-secondary small mb-0">Database-backed email reminder queue. SMS and WhatsApp are shown only when those providers are configured.</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" id="refresh-reminders"><i class="fa-solid fa-rotate me-1"></i> Refresh queue</button>
+        </div>
+
+        <!-- Reminders Queue Table -->
+        <div class="card-custom">
+          <div class="table-responsive-custom">
+            <table class="table-custom" id="admin-reminders-table">
+              <thead>
+                <tr>
+                  <th>Vehicle / Owner</th>
+                  <th>Reminder Type</th>
+                  <th>Trigger Due Date</th>
+                  <th>Delivery Channel</th>
+                  <th>Engine Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reminders-tbody"><tr><td colspan="6" class="text-center text-muted py-4">Loading reminders from database…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <div>&copy; 2026 AutoCare – Smart Vehicle Service & Maintenance Management</div>
+        <div class="text-muted">Reminders Automation Queue</div>
+      </footer>
+    </div>
+  </div>
+<!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+  (function () {
+    const api = new URL('../../backend/api/reminders.php', window.location.href).href;
+    const tbody = document.getElementById('admin-reminders-tbody');
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function loadQueue() {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Loading…</td></tr>';
+      try {
+        const response = await fetch(api, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const body = await response.json();
+        if (!response.ok || !body.success) throw new Error(body.error || 'Could not load reminder queue.');
+        const rows = body.reminders || [];
+        if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No reminders are currently queued. Configure the daily server scheduler to generate upcoming reminders.</td></tr>'; return; }
+        tbody.innerHTML = rows.map(r => {
+          const vehicle = [r.make, r.model, r.reg_number].filter(Boolean).join(' ');
+          const due = r.due_date ? new Date(r.due_date + 'T00:00:00').toLocaleDateString('en-IN') : '—';
+          const sent = Number(r.sent) === 1;
+          return `<tr><td><div class="fw-bold text-dark">${esc(vehicle || 'Vehicle')}</div><small class="text-muted">Owner: ${esc(r.owner_name || '—')} · ${esc(r.owner_email || '')}</small></td><td><span class="badge bg-light text-warning border">Service due</span></td><td>${esc(due)}</td><td><span class="text-muted">${esc(r.channel || 'email').toUpperCase()}</span></td><td><span class="badge-status ${sent ? 'badge-paid' : 'badge-pending'}">${sent ? 'Sent' : 'Pending'}</span></td><td><span class="text-muted small">${sent ? 'Delivered' : 'Waiting for scheduled email run'}</span></td></tr>`;
+        }).join('');
+      } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${esc(error.message)}. Sign in as Admin and verify the database connection.</td></tr>`;
+      }
+    }
+    document.getElementById('refresh-reminders')?.addEventListener('click', loadQueue);
+    document.addEventListener('DOMContentLoaded', loadQueue);
+    if (document.readyState !== 'loading') loadQueue();
+  })();
+  </script>
+
+</body>
+</html>

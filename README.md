@@ -1,11 +1,25 @@
-<div align="center">
+# AutoCare | Smart Vehicle Service Management
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Smart Vehicle Service & Maintenance Scheduling Portal for **Vehicle Owners**, **Garages**, and **Administrators**, built with a Node.js/Express backend and HTML/Bootstrap frontend.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **3 Role Portals**: Owner (`/owner/dashboard.html`), Garage (`/garage/dashboard.html`), and Admin (`/admin/dashboard.html`)
+- **Vehicle & Booking Management**: Register vehicles, book workshop time slots, track Kanban service stages, and manage garage staff
+- **Digital Invoices & UPI QR Payments**: Generate itemized tax invoices, display scannable UPI QR code (`omkaraher2004@oksbi` — Omkar Aher) with pre-filled invoice amounts, submit UTR references, and verify payments in the Admin ledger
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Local Development
+```bash
+npm install
+npm run dev
+```
+The server starts on `http://localhost:3000`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Deploy to Render
+This repository includes `render.yaml` for Render Web Service deployment:
+1. Push this repository to GitHub.
+2. In Render, click **New +** -> **Blueprint** (or **Web Service**) and connect your GitHub repository.
+3. Render automatically uses:
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+   - **Health Check Path**: `/healthz`
+4. Optional environment variables (see `.env.example`): `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `AUTOCARE_ALLOWED_ORIGINS`.
