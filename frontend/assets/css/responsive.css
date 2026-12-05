@@ -230,3 +230,28 @@ img, svg, canvas, video, iframe { max-width: 100%; }
   overscroll-behavior: contain;
   z-index: 1090;
 }
+
+img {
+  height: auto;
+}
+
+@media (max-width: 575.98px) {
+  .register-card,
+  .forgot-card {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  .auth-left-brand h1 {
+    font-size: clamp(1.5rem, 6.5vw, 2.25rem) !important;
+  }
+
+  .auth-right-form {
+    padding: 2rem 1.25rem !important;
+  }
+
+  .kanban-column {
+    min-width: min(280px, 82vw);
+    width: min(280px, 82vw);
+  }
+}
+
